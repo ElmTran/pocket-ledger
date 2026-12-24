@@ -1,0 +1,31 @@
+<resources>
+    <string name="cat_food">Food</string>
+    <string name="cat_transport">Transport</string>
+    <string name="cat_bills">Bills</string>
+    <string name="cat_health">Health</string>
+    <string name="cat_home">Home</string>
+    <string name="cat_beauty">Personal care</string>
+    <string name="cat_clothing">Clothing</string>
+    <string name="cat_fun">Entertainment</string>
+    <string name="cat_travel">Travel</string>
+    <string name="cat_social">Social</string>
+    <string name="cat_education">Education</string>
+    <string name="cat_electronics">Electronics</string>
+    <string name="cat_shopping">Shopping</string>
+    <string name="cat_car">Car</string>
+    <string name="cat_baby">Baby</string>
+    <string name="cat_gift">Gifts</string>
+    <string name="cat_sport">Sports</string>
+    <string name="cat_salary">Salary</string>
+    <string name="cat_awards">Awards</string>
+    <string name="cat_lottery">Winnings</string>
+    <string name="cat_refunds">Refunds</string>
+    <string name="cat_rental">Rental income</string>
+    <string name="cat_reversal">Reversal</string>
+    <string name="cat_sale">Sale</string>
+    <string name="cat_coupons">Coupons</string>
+    <string name="cat_grants">Grants</string>
+    <string name="cat_other">Other</string>
+    <string name="fund_travel">Travel fund</string>
+    <string name="fund_health">Health care</string>
+</resources>

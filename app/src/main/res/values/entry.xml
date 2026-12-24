@@ -1,0 +1,22 @@
+<resources>
+    <string name="entry_attribution">支出归属</string>
+    <string name="entry_funds">%1$d 年专项预算</string>
+    <string name="entry_no_funds">%1$d 年暂无专项预算</string>
+    <string name="entry_add_note">添加备注</string>
+    <string name="entry_breakfast">早饭</string>
+    <string name="entry_lunch">午饭</string>
+    <string name="entry_dinner">晚饭</string>
+    <string name="entry_coffee">咖啡</string>
+    <string name="entry_metro">地铁</string>
+    <string name="entry_paycheck">工资</string>
+    <string name="entry_bonus">奖金</string>
+    <string name="entry_refund">退款</string>
+    <string name="entry_backspace">退格</string>
+    <string name="entry_clear">清空金额</string>
+    <string name="entry_positive">请输入大于零的金额</string>
+    <string name="entry_incomplete">请补全算式</string>
+    <string name="entry_divide_zero">不能除以零</string>
+    <string name="entry_too_large">金额超出范围</string>
+    <string name="entry_delete_title">删除记录？</string>
+    <string name="entry_delete_body">将永久删除这笔 %1$s 的记录。</string>
+</resources>

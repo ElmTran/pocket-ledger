@@ -1,0 +1,31 @@
+<resources>
+    <string name="cat_food">餐饮</string>
+    <string name="cat_transport">交通</string>
+    <string name="cat_bills">生活缴费</string>
+    <string name="cat_health">医疗健康</string>
+    <string name="cat_home">居家</string>
+    <string name="cat_beauty">美容护理</string>
+    <string name="cat_clothing">服饰</string>
+    <string name="cat_fun">娱乐</string>
+    <string name="cat_travel">旅行</string>
+    <string name="cat_social">人情往来</string>
+    <string name="cat_education">教育</string>
+    <string name="cat_electronics">数码</string>
+    <string name="cat_shopping">购物</string>
+    <string name="cat_car">用车</string>
+    <string name="cat_baby">育儿</string>
+    <string name="cat_gift">礼物</string>
+    <string name="cat_sport">运动</string>
+    <string name="cat_salary">工资</string>
+    <string name="cat_awards">奖金</string>
+    <string name="cat_lottery">中奖</string>
+    <string name="cat_refunds">退款</string>
+    <string name="cat_rental">租金收入</string>
+    <string name="cat_reversal">红冲</string>
+    <string name="cat_sale">出售</string>
+    <string name="cat_coupons">优惠券</string>
+    <string name="cat_grants">补助</string>
+    <string name="cat_other">其他</string>
+    <string name="fund_travel">旅行基金</string>
+    <string name="fund_health">医疗健康</string>
+</resources>

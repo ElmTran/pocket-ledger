@@ -1,0 +1,22 @@
+<resources>
+    <string name="entry_attribution">Paid from</string>
+    <string name="entry_funds">Annual funds for %1$d</string>
+    <string name="entry_no_funds">No annual funds for %1$d</string>
+    <string name="entry_add_note">Add a note</string>
+    <string name="entry_breakfast">Breakfast</string>
+    <string name="entry_lunch">Lunch</string>
+    <string name="entry_dinner">Dinner</string>
+    <string name="entry_coffee">Coffee</string>
+    <string name="entry_metro">Subway</string>
+    <string name="entry_paycheck">Paycheck</string>
+    <string name="entry_bonus">Bonus</string>
+    <string name="entry_refund">Refund</string>
+    <string name="entry_backspace">Backspace</string>
+    <string name="entry_clear">Clear amount</string>
+    <string name="entry_positive">Enter an amount above zero</string>
+    <string name="entry_incomplete">Finish the calculation</string>
+    <string name="entry_divide_zero">Cannot divide by zero</string>
+    <string name="entry_too_large">Amount too large</string>
+    <string name="entry_delete_title">Delete record?</string>
+    <string name="entry_delete_body">This will permanently delete the %1$s record.</string>
+</resources>

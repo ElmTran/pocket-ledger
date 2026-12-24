@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="plan_daily_budget">Everyday budget</string>
+    <string name="plan_monthly">Monthly budget</string>
+    <string name="plan_month_limit">%1$s budget</string>
+    <string name="plan_custom_month">This month only</string>
+    <string name="plan_uses_default">Using the default</string>
+    <string name="plan_default">Default monthly budget</string>
+    <string name="plan_restore">Use default</string>
+    <string name="plan_restore_message">Use the default budget of %2$s for %1$s?</string>
+
+    <string name="plan_specials">%1$d annual funds</string>
+    <string name="plan_total">Total %1$s</string>
+    <string name="plan_no_specials">Tap + to set up an annual fund for travel, health care, or other expenses.</string>
+    <string name="plan_spent">%1$s spent</string>
+    <string name="plan_left">%1$s left</string>
+    <string name="plan_over">%1$s over budget</string>
+    <string name="plan_new_special">Add annual fund</string>
+    <string name="plan_edit_special">Edit %1$d fund</string>
+    <string name="plan_limit">Annual limit (¥)</string>
+    <string name="plan_year">Year</string>
+    <string name="plan_name">Name</string>
+    <string name="plan_delete_special">Delete “%1$s”?</string>
+    <string name="plan_delete_special_message">Expenses in this fund will stay in your ledger and count toward your everyday budget.</string>
+
+    <string name="plan_goal">%1$d savings goal</string>
+    <string name="plan_target">Target</string>
+    <string name="plan_accumulated">%1$s saved</string>
+    <string name="plan_goal_detail">Balance %1$s · Extra income %2$s</string>
+    <string name="plan_new_adjustment">Add extra income for %1$d</string>
+    <string name="plan_no_adjustments">Add income not recorded in your ledger, such as a year-end bonus.</string>
+    <string name="plan_delete_adjustment">Delete extra income?</string>
+    <string name="plan_delete_adjustment_message">Removing “%2$s” will reduce your %1$d savings by %3$s.</string>
+    <string name="plan_from_savings">Paid from savings in %1$d</string>
+    <string name="plan_from_savings_detail">These expenses count toward annual spending but not your everyday budget.</string>
+</resources>

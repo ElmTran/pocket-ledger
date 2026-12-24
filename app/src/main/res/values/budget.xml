@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="plan_daily_budget">日常预算</string>
+    <string name="plan_monthly">月度预算</string>
+    <string name="plan_month_limit">%1$s预算</string>
+    <string name="plan_custom_month">仅此月生效</string>
+    <string name="plan_uses_default">使用默认月预算</string>
+    <string name="plan_default">默认月预算</string>
+    <string name="plan_restore">恢复默认</string>
+    <string name="plan_restore_message">将%1$s的预算恢复为默认月预算 %2$s？</string>
+
+    <string name="plan_specials">%1$d年专项预算</string>
+    <string name="plan_total">合计 %1$s</string>
+    <string name="plan_no_specials">还没有专项预算。点右侧加号，设置旅行、医疗等年度额度。</string>
+    <string name="plan_spent">已用 %1$s</string>
+    <string name="plan_left">剩余 %1$s</string>
+    <string name="plan_over">超支 %1$s</string>
+    <string name="plan_new_special">新增专项预算</string>
+    <string name="plan_edit_special">编辑%1$d年专项预算</string>
+    <string name="plan_limit">年度额度（元）</string>
+    <string name="plan_year">年份</string>
+    <string name="plan_name">名称</string>
+    <string name="plan_delete_special">删除“%1$s”？</string>
+    <string name="plan_delete_special_message">相关账单会保留，支出将计入日常预算。</string>
+
+    <string name="plan_goal">%1$d年储蓄目标</string>
+    <string name="plan_target">目标金额</string>
+    <string name="plan_accumulated">累计 %1$s</string>
+    <string name="plan_goal_detail">收支结余 %1$s · 补充收入 %2$s</string>
+    <string name="plan_new_adjustment">添加%1$d年补充收入</string>
+    <string name="plan_no_adjustments">可补充未记入账单的公积金、年终奖等收入。</string>
+    <string name="plan_delete_adjustment">删除补充收入？</string>
+    <string name="plan_delete_adjustment_message">删除“%2$s”后，%1$d年累计储蓄将减少 %3$s。</string>
+    <string name="plan_from_savings">%1$d年存款支付</string>
+    <string name="plan_from_savings_detail">用存款支付的支出计入年度支出，不占用日常预算。</string>
+</resources>
