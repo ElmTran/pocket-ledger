@@ -29,9 +29,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -39,9 +40,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.unit.sp
+import kotlin.math.roundToInt
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
@@ -124,7 +128,7 @@ fun AddScreen(state: UiState, vm: MainViewModel, editId: Long?) {
         ))
     }
 
-    Column(Modifier.fillMaxSize().imePadding()) {
+    Column(Modifier.fillMaxSize()) {
         Row(
             Modifier.fillMaxWidth().background(colors.surfaceContainer).heightIn(min = 56.dp).padding(horizontal = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -152,12 +156,25 @@ fun AddScreen(state: UiState, vm: MainViewModel, editId: Long?) {
         }
 
         BoxWithConstraints(Modifier.fillMaxSize()) {
-            val ime = WindowInsets.ime.getBottom(LocalDensity.current) > 0
+            // Measure the full keypad before IME padding so the keys never resize mid-transition.
             val keyHeight = (maxHeight * .094f).coerceIn(48.dp, 88.dp)
-            // Give the note the spare height, keeping all four key rows and the date together.
             val noteHeight = (maxHeight - 328.dp - keyHeight * 4).coerceIn(56.dp, 260.dp)
+            val ime = WindowInsets.ime
+            val source = WindowInsets.imeAnimationSource
+            val target = WindowInsets.imeAnimationTarget
+
+            // Read insets during layout, in the same frame as imePadding, including swipe-back.
+            fun Density.keypadFraction(): Float {
+                val current = ime.getBottom(this)
+                if (current == 0) return 1f
+                val from = source.getBottom(this)
+                val to = target.getBottom(this)
+                if (from > 0 && to > 0) return 0f
+                return 1f - current.toFloat() / maxOf(from, to, current)
+            }
+
             Column(
-                Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = maxHeight)
+                Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState())
                     .padding(horizontal = 12.dp),
                 verticalArrangement = Arrangement.SpaceBetween,
             ) {
@@ -179,7 +196,11 @@ fun AddScreen(state: UiState, vm: MainViewModel, editId: Long?) {
                     Spacer(Modifier.height(8.dp))
                     OutlinedTextField(
                         value = note, onValueChange = { note = it },
-                        modifier = Modifier.fillMaxWidth().height(if (ime) 80.dp else noteHeight),
+                        modifier = Modifier.fillMaxWidth().layout { measurable, constraints ->
+                            val height = lerp(80.dp, noteHeight, keypadFraction()).roundToPx()
+                            val field = measurable.measure(constraints.copy(minHeight = height, maxHeight = height))
+                            layout(field.width, height) { field.placeRelative(0, 0) }
+                        },
                         placeholder = { Text(stringResource(R.string.entry_add_note)) },
                         shape = RoundedCornerShape(12.dp),
                         colors = OutlinedTextFieldDefaults.colors(
@@ -205,7 +226,19 @@ fun AddScreen(state: UiState, vm: MainViewModel, editId: Long?) {
                 }
                 Column {
                     AmountDisplay(calculator, validate, onChange = { calculator = it; validate = false })
-                    if (!ime) {
+                    Box(Modifier.clipToBounds().layout { measurable, constraints ->
+                        val fraction = keypadFraction()
+                        val keys = measurable.measure(constraints)
+                        val height = (keys.height * fraction).roundToInt()
+                        layout(keys.width, height) {
+                            if (height > 0) {
+                                keys.placeRelativeWithLayer(0, 0) {
+                                    alpha = fraction
+                                    translationY = 16.dp.toPx() * (1f - fraction)
+                                }
+                            }
+                        }
+                    }) {
                         Keypad(keyHeight) { calculator = calculator.press(it); validate = false }
                     }
                     DateTimeRow(timeMs) { timeMs = it }
